@@ -1,0 +1,14 @@
+services:
+  devcontainer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PLATFORM: linux/arm64
+    volumes:
+      - ..:/workspaces/app:cached
+    user: vscode
+    environment:
+      - HOME=/home/vscode
+    working_dir: /workspaces/app
+    tty: true
